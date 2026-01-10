@@ -1,0 +1,38 @@
+{% extends "base_template.html" %}
+
+{% block title %}Edit Page{% endblock %}
+
+{% block content %}
+<h1 class="text-center">Edit Page</h1>
+
+<form action="{{ url_for('update', flower_id=flower.id) }}" method="post">
+    <div class="mb-3">
+        <label for="flowerName" class="form-label">Flower name</label>
+        <input type="text" class="form-control" id="flowerName" name="flower_name" placeholder="Enter Flower Name" value="{{ flower.flower_name }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="flowerPrice" class="form-label">Flower Price</label>
+        <input type="number" class="form-control" id="flowerPrice" name="flower_price" step="0.01" value="{{ flower.flower_price }}">
+    </div>
+
+    <div class="mb-3">
+        <label for="flowerPlace" class="form-label">Place</label>
+        <select class="form-control" name="flower_place" id="flowerPlace">
+            <option value="lotus" {% if flower.flower_place == 'lotus' %}selected{% endif %}>lotus</option>
+            <option value="big c" {% if flower.flower_place == 'big c' %}selected{% endif %}>Big C</option>
+            <option value="seven" {% if flower.flower_place == 'seven' %}selected{% endif %}>seven</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="flowerDetail" class="form-label">Detail</label>
+        <textarea class="form-control" name="flower_description" id="flowerDetail" rows="7">{{ flower.flower_description }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</form>
+
+{% endblock %}

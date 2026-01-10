@@ -1,0 +1,33 @@
+{% extends "base_template.html" %}
+{% block title %}Flower Store{% endblock %}
+
+{% block content %}
+<h2> Flower Store</h2>
+
+{% if alert_message.status %}
+<div class="alert alert-{{ 'success' if alert_message.status=='success' else 'danger' }}">
+    {{ alert_message.message }}
+</div>
+{% endif %}
+
+<a href="/create" class="btn btn-primary mb-2"> Add Flower</a>
+
+<table class="table table-striped">
+<tr>
+    <th>#</th><th>Name</th><th>Price</th><th>Place</th><th>Action</th>
+</tr>
+{% for flower in flowers %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ flower.flower_name }}</td>
+    <td>{{ flower.flower_price }}</td>
+    <td>{{ flower.flower_place }}</td>
+    <td>
+        <a href="/edit/{{ flower.id }}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="/delete/{{ flower.id }}" class="btn btn-danger btn-sm"
+           onclick="return confirm('Delete this flower?')">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
